@@ -23,6 +23,16 @@ link vim/.vimrc              "$HOME/.vimrc"
 link ssh/config              "$HOME/.ssh/config"
 chmod 700 "$HOME/.ssh"
 
+# LaunchAgents: copied, not symlinked (launchd can refuse symlinked plists)
+for plist in "$DOTFILES"/macos/LaunchAgents/*.plist; do
+  name="$(basename "$plist")"; dest="$HOME/Library/LaunchAgents/$name"
+  mkdir -p "$HOME/Library/LaunchAgents"
+  cp "$plist" "$dest"
+  launchctl unload "$dest" 2>/dev/null || true
+  launchctl load "$dest"
+  echo "loaded  $name"
+done
+
 if [ ! -f "$HOME/.gitconfig.local" ]; then
   cat > "$HOME/.gitconfig.local" <<'LOCAL'
 [user]
