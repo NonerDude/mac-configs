@@ -7,10 +7,14 @@ echo "Keyboard"
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3   # Tab through all controls
+
+echo "Text input: turn off auto-correct and smart substitutions"
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false   # double-space -> period
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false   # auto-correct
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false       # auto-capitalize
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false    # smart quotes
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false     # smart dashes
 
 echo "Trackpad: tap to click"
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
