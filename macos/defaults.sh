@@ -1,9 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Turn off auto-correct and smart text substitutions
-defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
+# ---------------------------------------------------------------
+# Text input: turn off automatic substitutions
+# ---------------------------------------------------------------
+defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false   # double-space period
+defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false   # autocorrect
+defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false       # auto-capitalize
+defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false    # smart quotes
+defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false     # smart dashes
+
+# ---------------------------------------------------------------
+# System keyboard shortcuts you keep turned off
+# ---------------------------------------------------------------
+disable_hotkey() {
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
+    '<dict><key>enabled</key><false/></dict>'
+}
+
+# Accessibility zoom / contrast / invert colors shortcuts
+for id in 15 16 17 18 19 20 21 22 23 24 25 26; do
+  disable_hotkey "$id"
+done
+
+disable_hotkey 52    # Turn Dock hiding on/off (Option-Cmd-D)
+disable_hotkey 53    # Display brightness down
+disable_hotkey 54    # Display brightness up
+disable_hotkey 164   # Turn Do Not Disturb on/off
+disable_hotkey 190   # Quick Note (fn-Q)
+disable_hotkey 260   # Cmd-Esc system shortcut
+
+# Apply shortcut changes without logging out (works on most macOS versions)
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+
+# ---------------------------------------------------------------
+# Appearance and screenshots
+# ---------------------------------------------------------------
+defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"                 # dark mode
+
+mkdir -p "$HOME/Pictures/Screenshots"
+defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
+killall SystemUIServer 2>/dev/null || true
+
+echo "Done. Log out and back in (or restart) to finish applying everything."
