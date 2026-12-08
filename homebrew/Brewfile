@@ -1,0 +1,29 @@
+# CLI essentials
+brew "git"
+brew "gh"
+brew "wget"
+brew "jq"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "bat"
+brew "eza"
+brew "zoxide"
+brew "tree"
+brew "htop"
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "mas"
+
+# Apps
+cask "iterm2"
+cask "visual-studio-code"
+cask "rectangle"
+cask "raycast"
+cask "google-chrome"
+cask "1password"
+cask "the-unarchiver"
+
+# Fonts
+cask "font-jetbrains-mono-nerd-font"

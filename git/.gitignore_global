@@ -1,0 +1,14 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.swp
+*~
+.idea/
+.vscode/
+.env
+.env.local
+node_modules/
+__pycache__/
