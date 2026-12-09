@@ -42,4 +42,13 @@ mkdir -p "$HOME/Pictures/Screenshots"
 defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
 killall SystemUIServer 2>/dev/null || true
 
+# ---------------------------------------------------------------
+# Finder: snap icons to grid (desktop and icon-view windows)
+# ---------------------------------------------------------------
+for v in DesktopViewSettings FK_StandardViewSettings StandardViewSettings; do
+  /usr/libexec/PlistBuddy -c "Set :$v:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c "Add :$v:IconViewSettings:arrangeBy string grid" ~/Library/Preferences/com.apple.finder.plist
+done
+killall Finder 2>/dev/null || true
+
 echo "Done. Log out and back in (or restart) to finish applying everything."
