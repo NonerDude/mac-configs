@@ -5,9 +5,12 @@ My macOS configs.
 | Path | What |
 |---|---|
 | `macos/LaunchAgents/com.local.KeyRemapping.plist` | Swaps `§ ±` with `` ` ~ ``, reapplied at login |
-| `macos/defaults.sh` | Turns off auto-correct, auto-capitalization and smart quotes/dashes/periods; disables unwanted system shortcuts; dark mode; screenshots to `~/Pictures/Screenshots`; Finder icons snap to grid |
+| `macos/defaults.sh` | Turns off auto-correct, auto-capitalization and smart quotes/dashes/periods; disables unwanted system shortcuts; dark mode; screenshots to `~/Pictures/Screenshots`; Finder icons snap to grid; F13 opens Notification Center |
+| `bin/clear-notifications.applescript` | Clears all notifications; bound to F14 with skhd (copied to `~/.local/bin/`) |
 
 ## Install
+
+Needs Homebrew (for skhd).
 
 ```bash
 git clone https://github.com/NonerDude/dotfiles.git ~/dotfiles
@@ -15,3 +18,5 @@ git clone https://github.com/NonerDude/dotfiles.git ~/dotfiles
 ```
 
 Then log out and back in (or restart) so every setting takes effect.
+
+The first time F14 runs, macOS asks to give skhd Accessibility access (System Settings → Privacy & Security → Accessibility). The script needs it to press "Clear All".

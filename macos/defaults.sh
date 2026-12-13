@@ -30,6 +30,10 @@ disable_hotkey 164   # Turn Do Not Disturb on/off
 disable_hotkey 190   # Quick Note (fn-Q)
 disable_hotkey 260   # Cmd-Esc system shortcut
 
+# F13: Show Notification Center
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 163 \
+  '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>105</integer><integer>8388608</integer></array><key>type</key><string>standard</string></dict></dict>'
+
 # Apply shortcut changes without logging out (works on most macOS versions)
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
 
