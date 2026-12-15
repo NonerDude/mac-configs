@@ -3,7 +3,7 @@
 set -euo pipefail
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
-# Key remapping: swap § ± with ` ~
+# Key remapping: swap § ± with ` ~, Dictation key -> F5
 mkdir -p ~/Library/LaunchAgents
 cp "$DOTFILES/macos/LaunchAgents/com.local.KeyRemapping.plist" ~/Library/LaunchAgents/
 launchctl unload ~/Library/LaunchAgents/com.local.KeyRemapping.plist 2>/dev/null || true
