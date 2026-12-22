@@ -9,7 +9,7 @@
 | Change language | `⌃` `Space` |
 | Spotlight Search | `⌘` `Space` |
 | Move space | `⌃` `←` / `⌃` `→` |
-| Lock screen | `⌘` `⇧` `Q` |
+| Lock screen | `⌃` `⌘` `Q` |
 
 ## VS Code (Mac)
 
