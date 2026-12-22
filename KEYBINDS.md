@@ -15,6 +15,6 @@
 
 | Action | Keys |
 |---|---|
-| Move tab | `⌘` `K` then `⌘` `⇧` `←` / `⌘` `K` then `⌘` `⇧` `→` |
+| Move tab | `⌥` `⌘` `←` / `⌥` `⌘` `→` |
 | Move to previous/next place visited | `⌃` `-` / `⌃` `⇧` `-` |
 | Multi cursor to upper/lower line | `⌘` `⌥` `↑` / `⌘` `⌥` `↓` |
