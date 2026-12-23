@@ -1,4 +1,4 @@
-# dotfiles
+# mac-configs
 
 My macOS configs.
 
@@ -15,8 +15,8 @@ My macOS configs.
 Needs Homebrew (for skhd).
 
 ```bash
-git clone https://github.com/NonerDude/dotfiles.git ~/dotfiles
-~/dotfiles/install.sh
+git clone https://github.com/NonerDude/mac-configs.git ~/mac-configs
+~/mac-configs/install.sh
 ```
 
 Then log out and back in (or restart) so every setting takes effect.
