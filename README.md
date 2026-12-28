@@ -5,8 +5,9 @@ My macOS configs.
 | Path | What |
 |---|---|
 | `KEYBINDS-CHEATSHEET.md` | Keybinds cheat sheet |
+| `COMMANDS-CHEATSHEET.md` | Terminal commands cheat sheet |
 | `macos/LaunchAgents/com.local.KeyRemapping.plist` | Swaps `§ ±` with `` ` ~ ``; Dictation (mic) key acts as F5. Reapplied at login |
-| `macos/defaults.sh` | Turns off auto-correct, auto-capitalization and smart quotes/dashes/periods; disables unwanted system shortcuts; dark mode; screenshots to `~/Pictures/Screenshots`; Finder icons snap to grid; F13 opens Notification Center |
+| `macos/defaults.sh` | Turns off auto-correct, auto-capitalization and smart quotes/dashes/periods; disables unwanted system shortcuts; dark mode; screenshots to `~/Pictures/Screenshots`; Finder icons snap to grid; Spaces stay in a fixed order; F13 opens Notification Center |
 | `bin/clear-notifications.applescript` | Clears all notifications; bound to F14 with skhd (copied to `~/.local/bin/`) |
 | [`macos/screen-layout.md`](macos/screen-layout.md) | Reference, not installed: how the three displays are arranged, which app goes on each, and a command to re-capture the layout |
 

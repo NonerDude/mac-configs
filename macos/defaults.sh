@@ -55,4 +55,10 @@ for v in DesktopViewSettings FK_StandardViewSettings StandardViewSettings; do
 done
 killall Finder 2>/dev/null || true
 
+# ---------------------------------------------------------------
+# Spaces: keep them in a fixed order
+# ---------------------------------------------------------------
+defaults write com.apple.dock mru-spaces -bool false                             # don't rearrange based on most recent use
+killall Dock 2>/dev/null || true
+
 echo "Done. Log out and back in (or restart) to finish applying everything."
