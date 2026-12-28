@@ -58,6 +58,28 @@ defaults write com.apple.finder AppleShowAllFiles -bool false                   
 killall Finder 2>/dev/null || true
 
 # ---------------------------------------------------------------
+# Finder: Pictures and Screenshots in list view, newest created first
+# ---------------------------------------------------------------
+# These two folders only; the default view for other folders is unchanged.
+osascript <<'EOF' || echo "Could not set the Pictures/Screenshots view; allow your terminal to control Finder and run again." >&2
+set pics to POSIX path of (path to pictures folder)
+repeat with p in {pics, pics & "Screenshots/"}
+  set f to POSIX file (contents of p) as alias
+  tell application "Finder"
+    set w to make new Finder window to f
+    set current view of w to list view
+    set opts to list view options of w
+    set c to column id creation date column of opts
+    set visible of c to true
+    set sort column of opts to c
+    set sort direction of c to normal                                            # use "reversed" if oldest is on top
+    delay 1
+    close w
+  end tell
+end repeat
+EOF
+
+# ---------------------------------------------------------------
 # Spaces: keep them in a fixed order
 # ---------------------------------------------------------------
 defaults write com.apple.dock mru-spaces -bool false                             # don't rearrange based on most recent use
