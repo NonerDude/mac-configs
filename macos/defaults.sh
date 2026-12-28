@@ -53,6 +53,8 @@ for v in DesktopViewSettings FK_StandardViewSettings StandardViewSettings; do
   /usr/libexec/PlistBuddy -c "Set :$v:IconViewSettings:arrangeBy grid" ~/Library/Preferences/com.apple.finder.plist 2>/dev/null \
   || /usr/libexec/PlistBuddy -c "Add :$v:IconViewSettings:arrangeBy string grid" ~/Library/Preferences/com.apple.finder.plist
 done
+defaults write NSGlobalDomain AppleShowAllFiles -bool true                       # show hidden files in open/save dialogs
+defaults write com.apple.finder AppleShowAllFiles -bool false                    # but keep them hidden in Finder
 killall Finder 2>/dev/null || true
 
 # ---------------------------------------------------------------
